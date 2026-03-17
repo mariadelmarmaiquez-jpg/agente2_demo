@@ -1,6 +1,6 @@
 """Agent state definition"""
 
-from typing import TypedDict, Annotated, Optional
+from typing import TypedDict, Annotated
 from langgraph.graph.message import add_messages
 
 

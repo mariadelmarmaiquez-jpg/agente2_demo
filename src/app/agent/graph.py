@@ -9,7 +9,7 @@ Integrates:
 """
 
 from langgraph.graph import StateGraph, START, END
-from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
+from langchain_core.messages import AIMessage, HumanMessage
 
 from mcp_client import MCPClientWrapper
 from tools.services.knowledge_base import search_knowledge

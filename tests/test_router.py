@@ -1,10 +1,8 @@
 """Tests for router functionality"""
 
 import sys
-import os
 
-# Add src/app to path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src', 'app'))
+import conftest  # noqa: F401 — sets up sys.path and env
 
 from agent.router import extract_user_query, select_tool, TOOL_KEYWORDS
 from langchain_core.messages import HumanMessage
@@ -28,7 +26,7 @@ def test_extract_user_query():
     ]
     assert extract_user_query(messages) == "Second"
 
-    print("✓ test_extract_user_query passed")
+    print("  PASS test_extract_user_query")
 
 
 def test_select_tool():
@@ -63,7 +61,7 @@ def test_select_tool():
     assert tool is None
     assert keywords == []
 
-    print("✓ test_select_tool passed")
+    print("  PASS test_select_tool")
 
 
 def test_tool_keywords_coverage():
@@ -80,11 +78,11 @@ def test_tool_keywords_coverage():
         assert tool in TOOL_KEYWORDS, f"Missing keywords for {tool}"
         assert len(TOOL_KEYWORDS[tool]) > 0, f"No keywords defined for {tool}"
 
-    print("✓ test_tool_keywords_coverage passed")
+    print("  PASS test_tool_keywords_coverage")
 
 
 if __name__ == "__main__":
     test_extract_user_query()
     test_select_tool()
     test_tool_keywords_coverage()
-    print("\n✅ All router tests passed!")
+    print("\nAll router tests passed!")

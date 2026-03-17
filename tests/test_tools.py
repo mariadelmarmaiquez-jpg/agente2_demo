@@ -1,12 +1,9 @@
 """Tests for tool functionality"""
 
-import sys
-import os
-
-# Add src/app to path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src', 'app'))
+import conftest  # noqa: F401 — sets up sys.path and env
 
 from tools import TOOLS
+from tools.services.knowledge_base import search_knowledge
 
 
 def test_tools_imported():
@@ -26,7 +23,7 @@ def test_tools_imported():
     for expected in expected_tools:
         assert expected in tool_names, f"Tool '{expected}' not found in TOOLS"
 
-    print(f"✓ test_tools_imported passed - Found {len(TOOLS)} tools")
+    print(f"  PASS test_tools_imported - Found {len(TOOLS)} tools")
 
 
 def test_tools_have_descriptions():
@@ -35,13 +32,11 @@ def test_tools_have_descriptions():
         assert tool.description, f"Tool '{tool.name}' has no description"
         assert len(tool.description) > 10, f"Tool '{tool.name}' description too short"
 
-    print("✓ test_tools_have_descriptions passed")
+    print("  PASS test_tools_have_descriptions")
 
 
 def test_knowledge_base_tool():
     """Test the hardcoded knowledge base tool"""
-    from tools.services.knowledge_base import search_knowledge
-
     # Test LangChain query
     result = search_knowledge.invoke({"query": "What is LangChain?"})
     assert "LangChain" in result
@@ -61,11 +56,11 @@ def test_knowledge_base_tool():
     result = search_knowledge.invoke({"query": "What is quantum physics?"})
     assert "No information found" in result
 
-    print("✓ test_knowledge_base_tool passed")
+    print("  PASS test_knowledge_base_tool")
 
 
 if __name__ == "__main__":
     test_tools_imported()
     test_tools_have_descriptions()
     test_knowledge_base_tool()
-    print("\n✅ All tool tests passed!")
+    print("\nAll tool tests passed!")

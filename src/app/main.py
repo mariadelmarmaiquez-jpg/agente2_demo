@@ -4,7 +4,7 @@ import os
 import sys
 import uuid
 from dotenv import load_dotenv
-from langchain_core.messages import AIMessage, HumanMessage
+from langchain_core.messages import AIMessage
 from mcp_client import MCPClientWrapper
 from agent.graph import create_graph
 from utils.debug_logger import get_debug_logger

@@ -1,8 +1,7 @@
 """Web search tool"""
 
 from langchain_community.tools import DuckDuckGoSearchRun
-from langchain_community.tools import tool
-from utils.logger import get_logger
+from langchain_core.tools import tool
 
 search_tool = DuckDuckGoSearchRun()
 

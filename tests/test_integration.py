@@ -1,17 +1,9 @@
 """Integration tests for the agent"""
 
 import sys
-import os
+import traceback
 
-# Add src/app to path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src', 'app'))
-
-# Load environment
-from dotenv import load_dotenv
-load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'src', '.env'))
-
-# Disable debug for cleaner test output
-os.environ['DEBUG'] = 'false'
+import conftest  # noqa: F401 — sets up sys.path and env
 
 from agent.graph import create_graph
 from langchain_core.messages import AIMessage
@@ -48,7 +40,7 @@ def run_agent_query(app, query: str) -> tuple[bool, str]:
 
 def test_knowledge_base_query():
     """Test knowledge base tool integration"""
-    print("\n🧪 Testing knowledge base query...")
+    print("\nTesting knowledge base query...")
 
     app = create_graph()
     success, result = run_agent_query(app, "What is LangChain?")
@@ -58,13 +50,13 @@ def test_knowledge_base_query():
     # Should mention LangChain in some form
     assert "langchain" in result.lower() or "framework" in result.lower()
 
-    print(f"✓ Knowledge base query successful")
+    print(f"  PASS Knowledge base query successful")
     print(f"  Result preview: {result[:100]}...")
 
 
 def test_direct_answer_query():
     """Test direct answer (no tool needed)"""
-    print("\n🧪 Testing direct answer...")
+    print("\nTesting direct answer...")
 
     app = create_graph()
     success, result = run_agent_query(app, "Hello, how are you?")
@@ -72,13 +64,13 @@ def test_direct_answer_query():
     assert success, f"Query failed: {result}"
     assert len(result) > 0, "Empty result"
 
-    print(f"✓ Direct answer successful")
+    print(f"  PASS Direct answer successful")
     print(f"  Result preview: {result[:100]}...")
 
 
 def test_router_state_passing():
     """Test that router properly passes state"""
-    print("\n🧪 Testing router state passing...")
+    print("\nTesting router state passing...")
 
     app = create_graph()
 
@@ -97,7 +89,7 @@ def test_router_state_passing():
 
     assert found_routing_info, "Router did not set routing information in state"
 
-    print("✓ Router state passing successful")
+    print("  PASS Router state passing successful")
 
 
 if __name__ == "__main__":
@@ -111,14 +103,13 @@ if __name__ == "__main__":
         test_router_state_passing()
 
         print("\n" + "="*60)
-        print("✅ ALL INTEGRATION TESTS PASSED!")
+        print("ALL INTEGRATION TESTS PASSED!")
         print("="*60 + "\n")
 
     except AssertionError as e:
-        print(f"\n❌ Test failed: {e}\n")
+        print(f"\nTest failed: {e}\n")
         sys.exit(1)
     except Exception as e:
-        print(f"\n❌ Error during tests: {e}\n")
-        import traceback
+        print(f"\nError during tests: {e}\n")
         traceback.print_exc()
         sys.exit(1)

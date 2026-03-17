@@ -1,6 +1,7 @@
-"""Executes tools in parallel"""
+"""Executes tools in parallel (legacy — tool execution is handled inline in graph.py)"""
 
-from langgraph.prebuilt import ToolNode
 from tools import TOOLS
 
-tool_node = ToolNode(TOOLS)
+# Note: ToolNode was removed from langgraph.prebuilt in v1.x.
+# Tool execution is now handled by the execute_tools function in graph.py.
+tool_names = [t.name for t in TOOLS]
