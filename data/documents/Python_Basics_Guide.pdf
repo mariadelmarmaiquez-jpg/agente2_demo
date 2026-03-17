@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python For Everybody Lectures</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 60px;
+        }
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 300;
+        }
+        .home-icon {
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            transition: opacity 0.2s;
+        }
+        .home-icon:hover {
+            opacity: 0.8;
+        }
+        .breadcrumbs {
+            background: #ecf0f1;
+            padding: 15px 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        .breadcrumb-item {
+            display: inline-block;
+        }
+        .breadcrumb-item:not(:last-child)::after {
+            content: ' / ';
+            color: #4b5563;
+        }
+        .breadcrumb-item a {
+            color: #1d4ed8;
+            text-decoration: none;
+        }
+        .breadcrumb-item a:hover {
+            text-decoration: underline;
+        }
+        .content {
+            padding: 20px;
+        }
+        .file-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .file-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.2s;
+        }
+        .file-item:hover {
+            background-color: #f8f9fa;
+        }
+        .file-item:last-child {
+            border-bottom: none;
+        }
+        .file-icon {
+            width: 20px;
+            margin-right: 10px;
+            text-align: center;
+        }
+        .file-name {
+            flex: 1;
+            font-weight: 500;
+        }
+        .file-name a {
+            color: #2c3e50;
+            text-decoration: none;
+        }
+        .file-name a:hover {
+            color: #1d4ed8;
+        }
+        .file-info {
+            color: #4b5563;
+            font-size: 14px;
+            text-align: right;
+        }
+        .folder {
+            color: #b45309;
+        }
+        .file {
+            color: #1d4ed8;
+        }
+        .parent-links {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #ecf0f1;
+            border-radius: 5px;
+        }
+        .parent-links a {
+            color: #1d4ed8;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+        .parent-links a:hover {
+            text-decoration: underline;
+        }
+        .empty-message {
+            text-align: center;
+            color: #4b5563;
+            padding: 40px 20px;
+            font-style: italic;
+        }
+        .navigation-links {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #ecf0f1;
+            border-radius: 5px;
+        }
+        .nav-link {
+            color: #1d4ed8;
+            text-decoration: none;
+            margin-right: 15px;
+            font-weight: 500;
+        }
+        .nav-link:hover {
+            text-decoration: underline;
+        }
+        .github-link {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            text-align: center;
+            padding: 15px;
+            border-top: 1px solid #eee;
+            background: #f8f9fa;
+            z-index: 1000;
+        }
+        .github-link a {
+            color: #374151;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .github-link a:hover {
+            color: #1f2937;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Python For Everybody Lectures</h1>
+                                                <a href="https://www.py4e.com" class="home-icon" title="Go to Home">🏠</a>
+                                    </header>
+        
+                
+        <main class="content">
+                        <ul class="file-list">
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="folder">📁</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="?folder=es">
+                                es/
+                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                                                                        <span>2025-06-06 10:51:05</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="folder">📁</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="?folder=gr">
+                                gr/
+                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                                                                        <span>2025-06-06 10:51:05</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="folder">📁</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="?folder=python2-archive">
+                                python2-archive/
+                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                                                                        <span>2025-06-06 10:51:08</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="folder">📁</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="?folder=Pythonlearn-01">
+                                Pythonlearn-01/
+                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                                                                        <span>2025-06-06 10:51:04</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="folder">📁</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="?folder=Pythonlearn-09">
+                                Pythonlearn-09/
+                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                                                                        <span>2025-06-06 10:51:04</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="folder">📁</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="?folder=Pythonlearn-12-HTTP">
+                                Pythonlearn-12-HTTP/
+                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                                                                        <span>2025-06-06 10:51:04</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="folder">📁</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="?folder=Pythonlearn-13-WebServices">
+                                Pythonlearn-13-WebServices/
+                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                                                                        <span>2025-06-06 10:51:04</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="folder">📁</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="?folder=Pythonlearn-16-Data-Viz">
+                                Pythonlearn-16-Data-Viz/
+                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                                                                        <span>2025-06-06 10:51:05</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="folder">📁</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="?folder=ru">
+                                ru/
+                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                                                                        <span>2025-06-06 10:51:08</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="folder">📁</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="?folder=ua">
+                                ua/
+                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                                                                        <span>2025-06-06 10:51:08</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="file">📄</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="00-Master.ppt" target="_blank">
+                                00-Master.ppt                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                    <span>44.5 KB</span>
+                                                                             |                             <span>2025-06-06 10:51:03</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="file">📄</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="Braile-Slide-Summaries-01-10.doc" target="_blank">
+                                Braile-Slide-Summaries-01-10.doc                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                    <span>236 KB</span>
+                                                                             |                             <span>2025-06-06 10:51:03</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="file">📄</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="intro-wrapup.pptx" target="_blank">
+                                intro-wrapup.pptx                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                    <span>41.28 KB</span>
+                                                                             |                             <span>2025-06-06 10:51:05</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="file">📄</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="Pythonlearn-01-Intro.pptx" target="_blank">
+                                Pythonlearn-01-Intro.pptx                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                    <span>2.09 MB</span>
+                                                                             |                             <span>2025-12-04 16:03:03</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="file">📄</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="Pythonlearn-02-Expressions.pptx" target="_blank">
+                                Pythonlearn-02-Expressions.pptx                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                    <span>216.53 KB</span>
+                                                                             |                             <span>2025-06-06 10:51:04</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="file">📄</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="Pythonlearn-03-Conditional.pptx" target="_blank">
+                                Pythonlearn-03-Conditional.pptx                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                    <span>138.88 KB</span>
+                                                                             |                             <span>2025-06-06 10:51:04</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="file">📄</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="Pythonlearn-04-Functions.pptx" target="_blank">
+                                Pythonlearn-04-Functions.pptx                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                    <span>110.95 KB</span>
+                                                                             |                             <span>2025-06-06 10:51:04</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="file">📄</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="Pythonlearn-05-Iterations.pptx" target="_blank">
+                                Pythonlearn-05-Iterations.pptx                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                    <span>351.53 KB</span>
+                                                                             |                             <span>2025-06-06 10:51:04</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="file">📄</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="Pythonlearn-06-Strings.pptx" target="_blank">
+                                Pythonlearn-06-Strings.pptx                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                    <span>343.55 KB</span>
+                                                                             |                             <span>2025-06-06 10:51:04</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="file">📄</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="Pythonlearn-07-Files.pptx" target="_blank">
+                                Pythonlearn-07-Files.pptx                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                    <span>174.44 KB</span>
+                                                                             |                             <span>2025-06-06 10:51:04</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="file">📄</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="Pythonlearn-08-Lists.pptx" target="_blank">
+                                Pythonlearn-08-Lists.pptx                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                    <span>146.09 KB</span>
+                                                                             |                             <span>2025-06-06 10:51:04</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="file">📄</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="Pythonlearn-09-Dictionaries.pptx" target="_blank">
+                                Pythonlearn-09-Dictionaries.pptx                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                    <span>527.28 KB</span>
+                                                                             |                             <span>2025-06-06 10:51:04</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="file">📄</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="Pythonlearn-10-Tuples.pptx" target="_blank">
+                                Pythonlearn-10-Tuples.pptx                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                    <span>86.07 KB</span>
+                                                                             |                             <span>2025-06-06 10:51:04</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="file">📄</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="Pythonlearn-11-Regex-Handout.txt" target="_blank">
+                                Pythonlearn-11-Regex-Handout.txt                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                    <span>730 B</span>
+                                                                             |                             <span>2025-06-06 10:51:04</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="file">📄</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="Pythonlearn-11-Regex.pptx" target="_blank">
+                                Pythonlearn-11-Regex.pptx                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                    <span>344.88 KB</span>
+                                                                             |                             <span>2025-06-06 10:51:04</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="file">📄</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="Pythonlearn-12-HTTP.pptx" target="_blank">
+                                Pythonlearn-12-HTTP.pptx                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                    <span>4.66 MB</span>
+                                                                             |                             <span>2025-06-06 10:51:04</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="file">📄</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="Pythonlearn-13-WebServices.pptx" target="_blank">
+                                Pythonlearn-13-WebServices.pptx                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                    <span>6.91 MB</span>
+                                                                             |                             <span>2025-06-06 10:51:04</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="file">📄</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="Pythonlearn-14-Objects.pptx" target="_blank">
+                                Pythonlearn-14-Objects.pptx                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                    <span>3.59 MB</span>
+                                                                             |                             <span>2025-06-06 10:51:05</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="file">📄</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="Pythonlearn-15-Database-Handout.txt" target="_blank">
+                                Pythonlearn-15-Database-Handout.txt                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                    <span>4.04 KB</span>
+                                                                             |                             <span>2025-06-06 10:51:05</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="file">📄</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="Pythonlearn-15-Databases.pptx" target="_blank">
+                                Pythonlearn-15-Databases.pptx                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                    <span>6.92 MB</span>
+                                                                             |                             <span>2025-06-06 10:51:05</span>
+                                            </div>
+                                    </li>
+                                <li class="file-item">
+                    <div class="file-icon">
+                                                    <span class="file">📄</span>
+                                            </div>
+                    <div class="file-name">
+                                                    <a href="Pythonlearn-16-Data-Viz.pptx" target="_blank">
+                                Pythonlearn-16-Data-Viz.pptx                            </a>
+                                            </div>
+                                        <div class="file-info">
+                                                    <span>1.13 MB</span>
+                                                                             |                             <span>2025-06-06 10:51:05</span>
+                                            </div>
+                                    </li>
+                            </ul>
+                    </main>
+        
+                <footer class="github-link">
+            <a href="https://github.com/csev/htaccess-indexes" target="_blank" rel="noopener noreferrer">
+                📦 This Application is available on GitHub
+            </a>
+        </footer>
+            </div>
+</body>
+</html> 

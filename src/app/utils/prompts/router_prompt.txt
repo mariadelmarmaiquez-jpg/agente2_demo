@@ -1,0 +1,5 @@
+Analyze the user query and decide:
+- "tools": if you need external information (weather, news, search, knowledge base)
+- "answer": if you can answer directly from conversation history or general knowledge
+
+Response format: {"decision": "tools|answer"}
