@@ -1,4 +1,4 @@
-"""MCP Client wrapper for connecting to the MCP Server"""
+"""MCP Client wrapper for connecting to the RAG MCP Server."""
 
 import asyncio
 import os
@@ -22,7 +22,6 @@ def _run_async(coro):
         loop = None
 
     if loop and loop.is_running():
-        # We're already inside an event loop — create a new one in a thread
         import concurrent.futures
         with concurrent.futures.ThreadPoolExecutor() as pool:
             return pool.submit(asyncio.run, coro).result()
@@ -32,8 +31,10 @@ def _run_async(coro):
 
 class MCPClientWrapper:
     """
-    Wrapper around FastMCP Client that provides synchronous methods
-    for discovering and calling tools on the MCP Server.
+    Synchronous wrapper around FastMCP Client.
+
+    Connects to the RAG MCP Server to discover and call the
+    search_documents tool.
     """
 
     def __init__(self):
@@ -73,7 +74,6 @@ class MCPClientWrapper:
                 # result is a CallToolResult; extract text from .content blocks
                 content_blocks = getattr(result, "content", None)
                 if content_blocks is None:
-                    # Fallback: try iterating directly or converting to string
                     return str(result)
                 parts = []
                 for block in content_blocks:
@@ -86,12 +86,7 @@ class MCPClientWrapper:
         return _run_async(_call())
 
     def is_server_reachable(self) -> bool:
-        """
-        Check if the MCP server is reachable.
-
-        Returns:
-            True if server responds, False otherwise.
-        """
+        """Check if the MCP server is reachable."""
         try:
             tools = self.discover_tools()
             return len(tools) > 0

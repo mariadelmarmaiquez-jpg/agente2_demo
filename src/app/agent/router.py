@@ -16,6 +16,12 @@ TOOL_KEYWORDS = {
     "search_knowledge": ["what is", "tell me about", "langchain", "langgraph", "ollama", "knowledge"],
 }
 
+# Tools served via MCP (RAG search)
+MCP_TOOLS = {"search_documents"}
+
+# Tools invoked directly (local)
+LOCAL_TOOLS = set(TOOL_KEYWORDS.keys()) - MCP_TOOLS
+
 
 def extract_user_query(messages: list) -> str:
     """Extract the latest user query from messages"""
@@ -86,8 +92,9 @@ def router(state: AgentState) -> dict:
 
     # Log routing decision
     if tool_name:
+        via = "MCP" if tool_name in MCP_TOOLS else "local"
         logger.router(f"Matched keywords: {matched_keywords}")
-        logger.router(f"Selected tool: {tool_name}")
+        logger.router(f"Selected tool: {tool_name} (via {via})")
         logger.router(f"Decision: {decision}")
     else:
         logger.router("No tool needed, direct answer")

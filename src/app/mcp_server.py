@@ -1,7 +1,12 @@
-"""MCP Server exposing agent tools via FastMCP"""
+"""
+MCP Server that exposes a single RAG search tool via FastMCP.
+
+The agent connects to this server as an MCP Client and uses the
+search_documents tool to query the RAG pipeline (PDF → chunks →
+Ollama embeddings → ChromaDB similarity search).
+"""
 
 import os
-import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -11,16 +16,22 @@ from fastmcp import FastMCP
 load_dotenv()
 
 # Create MCP server instance
-mcp = FastMCP("AgentToolsServer")
+mcp = FastMCP("RAGServer")
 
 
-# --- Tool: search_documents (RAG) ---
+# --- Single Tool: search_documents (RAG) ---
 
 @mcp.tool
 def search_documents(query: str) -> str:
     """Search through uploaded PDF documents to find relevant information.
-    Use this when the user asks about documents, PDFs, files, policies, manuals,
-    or uploaded documentation."""
+
+    Receives a natural-language query, performs similarity search against the
+    ChromaDB vector store, and returns the top-k most relevant text chunks
+    together with source citations (filename, page number).
+
+    Use this when the user asks about documents, PDFs, files, policies,
+    manuals, or uploaded documentation.
+    """
     from tools.rag.vector_store import search_vector_store
 
     try:
@@ -43,7 +54,10 @@ def search_documents(query: str) -> str:
         return response
 
     except FileNotFoundError:
-        return "No documents directory found. Please create 'data/documents/' and add PDF files to search."
+        return (
+            "No documents directory found. "
+            "Please create 'data/documents/' and add PDF files to search."
+        )
     except ValueError as e:
         return str(e)
     except Exception as e:
@@ -57,65 +71,6 @@ def search_documents(query: str) -> str:
             "2. Installed dependencies: pip install -r src/requirements.txt\n"
             "3. Downloaded embedding model: ollama pull nomic-embed-text"
         )
-
-
-# --- Tool: search_knowledge ---
-
-@mcp.tool
-def search_knowledge(query: str) -> str:
-    """Search the internal knowledge base for information about LangChain, LangGraph, and Ollama."""
-    KNOWLEDGE_BASE = {
-        "langchain": "LangChain is a framework for building applications with LLMs",
-        "langgraph": "LangGraph allows you to create flows and agents using graphs",
-        "ollama": "Ollama allows you to run open source models locally",
-    }
-
-    query_lower = query.lower()
-    for key, value in KNOWLEDGE_BASE.items():
-        if key in query_lower:
-            return value
-    return "No information found in the internal knowledge base"
-
-
-# --- Tool: web_search ---
-
-@mcp.tool
-def web_search(query: str) -> str:
-    """Search for information on the internet using DuckDuckGo."""
-    from langchain_community.tools import DuckDuckGoSearchRun
-
-    try:
-        search_tool = DuckDuckGoSearchRun()
-        result = search_tool.run(query)
-        return result[:500]
-    except Exception as e:
-        return f"Web search error: {str(e)}"
-
-
-# --- Tool: get_weather ---
-
-@mcp.tool
-def get_weather(city: str) -> str:
-    """Get current weather information for a city."""
-    import random
-
-    temps = [15, 20, 25, 30, 22]
-    conditions = ["sunny", "cloudy", "rainy"]
-    temp = random.choice(temps)
-    condition = random.choice(conditions)
-    return f"{city}: {temp}\u00b0C, {condition}"
-
-
-# --- Tool: get_news ---
-
-@mcp.tool
-def get_news(topic: str) -> str:
-    """Get recent news about a specific topic."""
-    news = [
-        f"Breaking news on {topic}: Revolutionary breakthrough announced",
-        f"{topic} news: Experts predict massive impact",
-    ]
-    return news[0]
 
 
 # --- Resource: list available documents ---
@@ -142,7 +97,7 @@ if __name__ == "__main__":
     port = int(os.getenv("MCP_SERVER_PORT", "8000"))
 
     print(f"MCP Server starting on http://localhost:{port}")
-    print("Registered tools: search_documents, search_knowledge, web_search, get_weather, get_news")
+    print("Registered tools: search_documents")
     print("Registered resources: documents://list")
 
     mcp.run(transport="streamable-http", host="0.0.0.0", port=port)

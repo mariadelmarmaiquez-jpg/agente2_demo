@@ -1,22 +1,31 @@
-"""FAISS vector store manager with singleton pattern"""
+"""ChromaDB vector store manager with singleton pattern"""
 
 import threading
+from pathlib import Path
 from typing import List, Optional
-from langchain_community.vectorstores import FAISS
+import chromadb
+from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from .embeddings import get_embeddings
 from .document_loader import load_documents
 
 
+# Persistent storage path
+_CHROMA_PERSIST_DIR = str(
+    Path(__file__).resolve().parent.parent.parent.parent.parent / "data" / "chromadb"
+)
+_COLLECTION_NAME = "rag_documents"
+
+
 class VectorStoreManager:
     """
-    Singleton manager for FAISS vector store.
-    Provides thread-safe lazy initialization.
+    Singleton manager for ChromaDB vector store.
+    Provides thread-safe lazy initialization with persistent storage.
     """
 
     _instance = None
     _lock = threading.Lock()
-    _vector_store: Optional[FAISS] = None
+    _vector_store: Optional[Chroma] = None
     _initialized = False
 
     def __new__(cls):
@@ -39,16 +48,31 @@ class VectorStoreManager:
                 return
 
             try:
-                print("Initializing RAG system...")
+                print("Initializing RAG system with ChromaDB...")
 
-                # Get embeddings
                 embeddings = get_embeddings()
 
-                # Load and chunk documents
-                documents = load_documents()
+                # Create persistent ChromaDB client
+                client = chromadb.PersistentClient(path=_CHROMA_PERSIST_DIR)
 
-                # Build FAISS index
-                self._vector_store = FAISS.from_documents(documents, embeddings)
+                # Check if collection already has documents
+                self._vector_store = Chroma(
+                    client=client,
+                    collection_name=_COLLECTION_NAME,
+                    embedding_function=embeddings,
+                )
+
+                existing_count = self._vector_store._collection.count()
+
+                if existing_count == 0:
+                    # First run: load and index documents
+                    print("No existing index found. Loading documents...")
+                    documents = load_documents()
+
+                    self._vector_store.add_documents(documents)
+                    print(f"Indexed {len(documents)} chunks into ChromaDB.")
+                else:
+                    print(f"Loaded existing ChromaDB index with {existing_count} chunks.")
 
                 self._initialized = True
                 print("RAG system initialized successfully!")
@@ -68,14 +92,12 @@ class VectorStoreManager:
         Returns:
             List of relevant Document objects with metadata
         """
-        # Lazy initialization on first search
         if not self._initialized:
             self._initialize()
 
         if self._vector_store is None:
             raise RuntimeError("Vector store not initialized")
 
-        # Perform similarity search
         results = self._vector_store.similarity_search(query, k=k)
 
         return results
@@ -83,6 +105,12 @@ class VectorStoreManager:
     def reset(self):
         """Reset the vector store (useful for testing or reloading documents)"""
         with self._lock:
+            if self._vector_store is not None:
+                try:
+                    client = chromadb.PersistentClient(path=_CHROMA_PERSIST_DIR)
+                    client.delete_collection(_COLLECTION_NAME)
+                except Exception:
+                    pass
             self._vector_store = None
             self._initialized = False
 

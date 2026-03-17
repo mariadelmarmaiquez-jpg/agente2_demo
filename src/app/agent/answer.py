@@ -3,6 +3,7 @@
 from pathlib import Path
 from langchain_core.messages import SystemMessage
 from config.model import get_llm
+from memory.persistent_memory import format_memory_context
 from utils.debug_logger import get_debug_logger
 from .state import AgentState
 
@@ -18,7 +19,8 @@ with open(PROMPT_PATH, 'r', encoding='utf-8') as f:
 
 def answer(state: AgentState) -> dict:
     """
-    Generate final answer to user based on conversation history.
+    Generate final answer to user based on conversation history,
+    persistent memory, and (optional) conversation summary.
 
     Args:
         state: Current agent state with messages
@@ -29,9 +31,27 @@ def answer(state: AgentState) -> dict:
     logger.log("Generating final answer...")
 
     llm = get_llm()
+    user_id = state.get("user_id", "default")
 
-    # Prepare messages with system prompt
-    messages = [SystemMessage(content=ANSWER_PROMPT)] + state["messages"]
+    # Build system prompt with memory context
+    system_parts = [ANSWER_PROMPT]
+
+    # Inject persistent memory (user facts)
+    memory_ctx = format_memory_context(user_id)
+    if memory_ctx:
+        system_parts.append(memory_ctx)
+        logger.log(f"Injected persistent memory for user '{user_id}'")
+
+    # Inject conversation summary if available
+    summary = state.get("summary")
+    if summary:
+        system_parts.append(f"[Summary of earlier conversation]\n{summary}")
+        logger.log("Injected conversation summary into context")
+
+    system_prompt = "\n\n".join(system_parts)
+
+    # Prepare messages with enriched system prompt
+    messages = [SystemMessage(content=system_prompt)] + state["messages"]
 
     # Generate response
     response = llm.invoke(messages)

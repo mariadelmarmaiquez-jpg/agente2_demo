@@ -1,7 +1,6 @@
 """News retrieval tool"""
 
 from langchain_core.tools import tool
-from utils.logger import get_logger
 
 @tool
 def get_news(topic: str) -> str:

@@ -5,6 +5,7 @@ from langchain_core.tools import tool
 @tool
 def search_knowledge(query: str) -> str:
     """Search the internal knowledge base for information about LangChain, LangGraph, and Ollama."""
+    
     KNOWLEDGE_BASE = {
         "langchain": "LangChain is a framework for building applications with LLMs",
         "langgraph": "LangGraph allows you to create flows and agents using graphs",

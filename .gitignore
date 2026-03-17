@@ -32,5 +32,12 @@ Thumbs.db
 
 # Vector store / FAISS indexes
 data/vectorstore/
+data/chromadb/
 *.faiss
 *.pkl
+
+# Persistent memory data (generated at runtime)
+data/memory/
+
+# Codemie
+.codemie/
